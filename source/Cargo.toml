@@ -1,0 +1,24 @@
+[package]
+name = "starship_fsw"
+version = "0.1.0"
+edition = "2021"
+description = "Starship-class launch vehicle flight state machine (educational)"
+
+[lib]
+name = "starship_fsw"
+path = "src/lib.rs"
+
+[[bin]]
+name = "sim"
+path = "src/bin/sim.rs"
+
+[profile.release]
+# Embedded-friendly settings: no panic unwinding, abort on panic, LTO.
+panic = "abort"
+lto = true
+codegen-units = 1
+opt-level = "s"
+strip = true
+
+[profile.dev]
+panic = "abort"
